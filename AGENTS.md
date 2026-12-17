@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Form content is data, not code: steps and questions live in `form_sections` / `form_questions` and are edited in `/admin/content`. Why: the owner edits wording and options without a code change.
+- Validation rules live once in `src/lib/form-schema.ts` and run in the browser and again in `submitQuestionnaire`. Why: the public form must never trust the browser.
+- Visitors never write to the database or storage directly: submissions go through server functions in `src/lib/questionnaire.functions.ts`, files through one-time signed upload slots into the private `questionnaire-uploads` bucket. Why: the public form is submit-only.
+- Every admin server function runs `requireSupabaseAuth` then `assertAdmin` (role in `user_roles`, checked with `has_role`). Why: the `/admin` screen guard only shapes the UI.
+- No email sending and no writes to the customer master Google Sheet anywhere in the app. Why: owner's rule.
